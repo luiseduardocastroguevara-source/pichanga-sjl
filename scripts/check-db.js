@@ -1,0 +1,12 @@
+'use strict';
+const {db,one,all,DB_FILE}=require('../lib/database');
+const integrity=one('PRAGMA integrity_check');
+const fk=all('PRAGMA foreign_key_check');
+const wal=one('PRAGMA journal_mode');
+const ok=String(integrity?.integrity_check||'').toLowerCase()==='ok'&&fk.length===0;
+console.log(`Base de datos: ${DB_FILE}`);
+console.log(`Integridad: ${integrity?.integrity_check||'desconocida'}`);
+console.log(`Claves foráneas: ${fk.length===0?'OK':`${fk.length} problema(s)`}`);
+console.log(`Journal mode: ${wal?.journal_mode||'desconocido'}`);
+if(!ok)process.exit(1);
+db.close();

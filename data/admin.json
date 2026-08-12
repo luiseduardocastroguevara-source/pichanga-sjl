@@ -1,0 +1,7 @@
+{
+  "username": "edward",
+  "salt": "92e2b29b0c02a6330f67b2739155425241718e6059c1938b",
+  "iterations": 210000,
+  "hash": "40eee7b429540330d3cf085c90247f7d09c076619661d261eb8ba14f456bac97",
+  "demo": true
+}

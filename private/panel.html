@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Panel privado | Pichanga SJL</title>
+  <link rel="stylesheet" href="/gestion-privada/assets/admin.css">
+</head>
+<body class="panel-page">
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-shield" aria-hidden="true">
+        <svg viewBox="0 0 52 62" role="img"><path d="M26 2 47 10v21c0 13-8.5 23-21 29C13.5 54 5 44 5 31V10L26 2Z"/><path class="shield-inner" d="M26 8 41 14v16c0 9.5-5.8 17-15 22-9.2-5-15-12.5-15-22V14l15-6Z"/><circle cx="26" cy="28" r="11"/><path class="ball-lines" d="m26 20 4 3-1.5 5h-5L22 23l4-3Zm-4 3-5 2m11-2 5 2m-4.5 3 3 5m-8-5-3 5m6 4v-4"/></svg>
+      </span>
+      <div><strong>Pichanga SJL</strong><small>Panel privado</small></div>
+    </div>
+    <div class="sidebar-divider"></div>
+    <nav id="adminNav" aria-label="Navegación del panel">
+      <button class="active" data-view="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span><span>Resumen</span></button>
+      <button data-view="matches"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3-2v4m8-4v4M3 9h18"/></svg></span><span>Pichangas</span></button>
+      <button data-view="registrations"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M8 4h8m-8 4h8M7 2h10a2 2 0 0 1 2 2v17H5V4a2 2 0 0 1 2-2Zm1 11 2 2 4-4"/></svg></span><span>Inscripciones</span></button>
+      <button data-view="players"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Jugadores</span></button>
+      <button data-view="teams"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM8 7V4h8v3M8 17v3h8v-3"/></svg></span><span>Equipos</span></button>
+      <button data-view="results"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4M7 4h10v4a5 5 0 0 1-10 0V4Zm0 2H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4"/></svg></span><span>Resultados</span></button>
+      <button data-view="activity"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5m5 14v-8m5 8V8m5 11V3"/></svg></span><span>Actividad</span></button>
+      <button data-view="settings"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5Zm8-3.5 2-1-2-3-2.2.4a7 7 0 0 0-1.6-.9L15.5 5h-4l-.7 2.5a7 7 0 0 0-1.6.9L7 8 5 11l2 1a7 7 0 0 0 0 2l-2 1 2 3 2.2-.4a7 7 0 0 0 1.6.9l.7 2.5h4l.7-2.5a7 7 0 0 0 1.6-.9L20 18l2-3-2-1a7 7 0 0 0 0-2Z"/></svg></span><span>Configuración</span></button>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-top">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+      <div class="page-heading"><small id="viewEyebrow">Panel administrativo</small><h1 id="viewTitle">Resumen</h1></div>
+      <div class="admin-account">
+        <button class="admin-user" id="adminUserButton" aria-expanded="false" aria-haspopup="true">
+          <span class="admin-avatar">ER</span>
+          <span class="admin-user-copy"><strong>Edward</strong><small>Administrador</small></span>
+          <svg class="chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></svg>
+        </button>
+        <div class="account-menu" id="accountMenu" hidden>
+          <button id="logout"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m10-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg> Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="loading" id="loading">Cargando información...</div>
+
+      <section class="view active" data-section="dashboard">
+        <div class="stats" id="stats"></div>
+        <div class="dashboard-grid">
+          <article class="card dashboard-card"><div class="card-head"><div><h2>Próximas pichangas</h2><p>Ocupación y estado.</p></div></div><div id="dashMatches"></div></article>
+          <article class="card dashboard-card"><div class="card-head"><div><h2>Últimas inscripciones</h2><p>Actividad reciente.</p></div></div><div id="dashRegs"></div></article>
+        </div>
+      </section>
+
+      <section class="view" data-section="matches">
+        <article class="card">
+          <div class="card-head"><div><h2>Pichangas</h2><p>Crea horarios y controla cupos.</p></div><button class="primary" id="newMatch"><span class="button-icon">＋</span>Nueva pichanga</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Pichanga</th><th>Cancha</th><th>Fecha</th><th>Cupos</th><th>Espera</th><th>Precio</th><th>Estado</th><th class="actions-head">Acciones</th></tr></thead><tbody id="matchesBody"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="view" data-section="registrations">
+        <article class="card">
+          <div class="card-head"><div><h2>Inscripciones</h2><p>Pagos, cupos y lista de espera.</p></div><a class="secondary export-button" id="exportCsv" href="/api/admin/export.csv"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/></svg>Exportar CSV</a></div>
+          <div class="toolbar"><div class="search-field"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="regSearch" placeholder="Buscar jugador o código"></div><select id="regFilter"><option value="all">Todas</option><option value="confirmed">Confirmados</option><option value="waitlist">Lista de espera</option><option value="cancelled">Cancelados</option><option value="attended">Asistieron</option><option value="no_show">No asistieron</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th>Jugador</th><th>Pichanga</th><th>Cupos</th><th>Estado</th><th>Pago</th><th>Confiab.</th><th class="actions-head">Acciones</th></tr></thead><tbody id="regsBody"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="view" data-section="players">
+        <article class="card">
+          <div class="card-head"><div><h2>Jugadores</h2><p>Edita estadísticas y marca jugadores fieles.</p></div></div>
+          <div class="toolbar"><div class="search-field wide"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="playerSearch" placeholder="Buscar jugador, apodo o código"></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Jugador</th><th>Posición</th><th>Partidos</th><th>Goles</th><th>Asist.</th><th>Nota</th><th>Confiab.</th><th>Fiel</th><th class="actions-head">Acciones</th></tr></thead><tbody id="playersBody"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="view" data-section="teams">
+        <article class="card">
+          <div class="card-head"><div><h2>Equipos</h2><p>Capitanes, integrantes y equipos registrados.</p></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Equipo</th><th>Capitán</th><th>Integrantes</th><th>Registrados</th><th class="actions-head">Acciones</th></tr></thead><tbody id="teamsBody"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="view" data-section="results">
+        <article class="card results-card">
+          <div class="card-head"><div><h2>Resultados publicados</h2><p>Los resultados vinculados actualizan estadísticas automáticamente.</p></div><button class="primary" id="newResult"><span class="button-icon">＋</span>Finalizar pichanga</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Partido</th><th>Fecha</th><th>Marcador</th><th>MVP</th><th>Publicado</th><th class="actions-head">Acciones</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="view" data-section="activity">
+        <article class="card">
+          <div class="card-head"><div><h2>Actividad administrativa</h2><p>Registro de cambios y acciones sensibles.</p></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Actor</th><th>Acción</th><th>Módulo</th><th>Detalle</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="view" data-section="settings">
+        <article class="card settings-card">
+          <div class="card-head"><div><h2>Configuración</h2><p>Datos públicos y contacto.</p></div></div>
+          <form id="settingsForm"><div class="form-grid"><label>Nombre<input id="setName"></label><label>Subtítulo<input id="setSubtitle"></label><label>Ubicación<input id="setLocation"></label><label>WhatsApp<input id="setWhatsapp" inputmode="numeric"></label><label>Número Yape / Plin<input id="setPayment" inputmode="numeric"></label><label>Método de pago<input id="setMethod"></label><label>Titular<input id="setOwner"></label><label>Horas límite para cancelar<input id="setCancelHours" type="number" min="0" max="168"></label></div><div class="form-actions"><button class="primary">Guardar configuración</button><button class="secondary" type="button" id="createBackup">Crear backup</button></div></form><div class="settings-divider"></div><div class="card-head compact"><div><h2>Temporadas</h2><p>Separa rankings e historial por año o competencia.</p></div><button class="secondary" type="button" id="newSeason">Nueva temporada</button></div><div id="seasonList" class="season-list"></div>
+        </article>
+      </section>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="editorModal" aria-hidden="true"><div class="backdrop" data-close="editorModal"></div><div class="modal-card"><button class="close" data-close="editorModal">×</button><span class="eyebrow" id="editorEyebrow">EDITAR</span><h2 id="editorTitle">Editar</h2><form id="editorForm"><div id="editorFields"></div><div class="alert hidden" id="editorAlert"></div><div class="form-actions"><button type="button" class="secondary" data-close="editorModal">Cancelar</button><button class="primary" id="editorSave">Guardar</button></div></form></div></div>
+
+<div class="modal" id="recoveryCodeModal" aria-hidden="true"><div class="backdrop" data-close-recovery></div><div class="modal-card recovery-card"><button class="close" data-close-recovery>×</button><span class="eyebrow">RECUPERACIÓN DE CUENTA</span><h2>Código temporal</h2><p id="recoveryCodeText"></p><div class="recovery-code" id="recoveryCodeValue"></div><p class="recovery-help">Envíale este código únicamente al jugador correspondiente. Vence en 30 minutos y solo funciona una vez.</p><button class="primary" type="button" id="copyRecoveryCode">Copiar código</button></div></div>
+
+<div class="toast" id="toast"></div>
+<script src="/gestion-privada/assets/panel.js" defer></script>
+</body>
+</html>

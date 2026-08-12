@@ -1,0 +1,18 @@
+{
+  "name": "pichanga-sjl",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Plataforma web de gestión de pichangas, perfiles, equipos, ranking, resultados y panel privado.",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "check": "node --check server.js && node --check public/assets/site.js && node --check private/assets/panel.js && node --check lib/database.js",
+    "test": "node --no-warnings tests/run-tests.js && node tests/frontend-static.js",
+    "backup": "node --no-warnings scripts/backup.js",
+    "admin:password": "node scripts/set-admin-password.js",
+    "db:check": "node --no-warnings scripts/check-db.js",
+    "demo:seed": "node --no-warnings scripts/seed-demo.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

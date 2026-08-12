@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pichanga SJL: inscríbete a pichangas, revisa resultados, estadísticas y ranking de la comunidad.">
+  <meta name="theme-color" content="#06161d">
+  <title>Pichanga SJL | Comunidad de fútbol</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9.4 9.1 2.6-1.9 2.6 1.9-1 3.1h-3.2zM7.1 14.7l3.3-2.5 3.2 0 3.3 2.5-1.3 3.4H8.4zM7.2 7.2 9.4 9.1l1-3M16.8 7.2l-2.2 1.9-1-3M5.2 11.4l1.9 3.3-3 .4M18.8 11.4l-1.9 3.3 3 .4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.4 3.2-6.5 8-6.5s7.3 2.1 8 6.5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0v5l2 3H4l2-3zM10 20h4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M7 14h3M14 14h3M7 18h3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M3 20c.5-4 2.5-6 6-6s5.5 2 6 6M14 14c3.7-.4 6 .9 7 4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-7M22 20V7M2 20h21"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5c0 4-1.7 6-4 6s-4-2-4-6zM8 6H4c0 4 1.5 6 4.5 6M16 6h4c0 4-1.5 6-4.5 6M12 15v4M8 21h8M9 19h6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.7 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/><path d="M9 8.5c.5 2.7 2.2 4.4 4.9 5l1.1-1.2 2 .9c-.3 1.7-1.6 2.4-3 2.2-3.9-.5-6.7-3.3-7.2-7.2-.2-1.4.5-2.7 2.2-3l.9 2z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 48 56"><path d="M24 2 43 8v20c0 12-8 20-19 26C13 48 5 40 5 28V8Z"/><path d="M24 9v38"/><circle cx="24" cy="26" r="9"/><path d="m20 22 4-3 4 3-1.5 4.7h-5z"/></symbol>
+  </svg>
+
+  <header class="topbar" id="inicio">
+    <a class="brand" href="#inicio" aria-label="Pichanga SJL, inicio">
+      <svg class="brand-shield"><use href="#i-shield"></use></svg>
+      <span class="brand-copy"><strong data-business>Pichanga SJL</strong><small>Comunidad de fútbol</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a class="active" href="#pichangas">Pichangas</a>
+      <a href="#ranking">Ranking</a>
+      <a href="#resultados">Resultados</a>
+      <button class="link-btn" id="profileBtn">Mi perfil</button>
+    </nav>
+    <div class="header-actions">
+      <button class="login-btn" id="loginBtn"><svg><use href="#i-user"></use></svg><span id="loginBtnText">Iniciar sesión</span></button>
+      <button class="icon-btn notify-btn" id="notifyBtn" aria-label="Notificaciones"><svg><use href="#i-bell"></use></svg><span class="notify-dot hidden" id="notifyDot"></span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="stadium-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">MÁS FÚTBOL. MEJOR ORGANIZADO.</span>
+          <h1>Organiza tu próxima<br>pichanga <span>sin perderte<br>en el chat.</span></h1>
+          <p>Reserva tu cupo, revisa los partidos disponibles<br class="desktop-only"> y sigue tu historial para competir con la comunidad.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#pichangas"><svg><use href="#i-calendar"></use></svg>Ver pichangas</a>
+            <button class="btn outline" id="heroProfileBtn"><svg><use href="#i-user"></use></svg>Mi perfil</button>
+          </div>
+        </div>
+
+        <div class="hero-board">
+          <div class="pitch">
+            <div class="pitch-center"></div><div class="pitch-circle"></div>
+            <div class="penalty left"></div><div class="penalty right"></div>
+            <div class="goalbox left"></div><div class="goalbox right"></div>
+            <div class="center-dot"></div>
+          </div>
+          <article class="next-card">
+            <small>PRÓXIMA PICHANGA</small>
+            <strong id="nextTitle">Cargando...</strong>
+            <span id="nextMeta">—</span>
+            <b id="nextState">Abierta</b>
+          </article>
+          <div class="hero-profile-strip">
+            <div><span class="round-icon"><svg><use href="#i-users"></use></svg></span><p><small>Tu nivel</small><strong id="heroLevel">Medio</strong></p><i class="level-bars"><b></b><b></b><b></b><b></b></i></div>
+            <div><span class="round-icon"><svg><use href="#i-clock"></use></svg></span><p><small>Asistencia</small><strong id="heroAttendance">82%</strong></p></div>
+            <div><span class="round-icon trophy"><svg><use href="#i-trophy"></use></svg></span><p><small>Puntos</small><strong id="heroPoints">1,245</strong></p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <article><span class="metric-icon"><svg><use href="#i-calendar"></use></svg></span><p><small>PRÓXIMAS PICHANGAS</small><strong id="metricMatches">0</strong><em>disponibles</em></p></article>
+        <article><span class="metric-icon"><svg><use href="#i-users"></use></svg></span><p><small>JUGADORES ACTIVOS</small><strong id="metricPlayers">0</strong><em>en la comunidad</em></p></article>
+        <article><span class="metric-icon"><svg><use href="#i-clock"></use></svg></span><p><small>CUPOS SOLICITADOS</small><strong id="metricWait">0</strong><em>en lista de espera</em></p></article>
+        <article><span class="metric-icon"><svg><use href="#i-chart"></use></svg></span><p><small>PARTIDOS JUGADOS</small><strong id="metricPlayed">0</strong><em>publicados</em></p></article>
+        <article><span class="metric-icon trophy"><svg><use href="#i-trophy"></use></svg></span><p><small>GOLES ANOTADOS</small><strong id="metricGoals">0</strong><em>esta temporada</em></p></article>
+      </div>
+    </section>
+
+    <section class="light-section matches-section" id="pichangas">
+      <div class="section-shell match-layout">
+        <aside class="section-intro">
+          <span class="eyebrow green">PICHANGAS DISPONIBLES</span>
+          <h2>Encuentra tu<br>próxima cancha</h2>
+          <i></i>
+          <p>Elige tu horario, revisa los cupos<br>y asegura tu lugar en segundos.</p>
+          <div class="field-sketch" aria-hidden="true"><span></span><span></span><span></span></div>
+        </aside>
+        <div class="matches-content">
+          <div class="match-tools">
+            <div class="filters" id="filters">
+              <button class="active" data-court="all">Todas</button>
+              <button data-court="1">Cancha 1</button><button data-court="2">Cancha 2</button><button data-court="3">Cancha 3</button>
+            </div>
+            <button class="days-filter">Próximos días <span>⌄</span></button>
+          </div>
+          <div class="match-grid" id="matchGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section ranking-section" id="ranking">
+      <div class="section-shell ranking-layout">
+        <aside class="dark-intro">
+          <span class="eyebrow">RANKING DE LA COMUNIDAD</span>
+          <h2>Los mejores<br>de la cancha</h2>
+          <p>Compite, suma puntos y<br>sube en el ranking.</p>
+          <button class="outline-mini" id="showAllRank"><svg><use href="#i-user"></use></svg>Ver ranking completo</button>
+        </aside>
+        <div class="podium" id="podium"></div>
+        <div class="ranking-table-wrap">
+          <div class="rank-toolbar">
+            <div class="rank-tabs" id="rankTabs"><button class="active" data-rank="general">General</button><button data-rank="attendance">Asistencia</button><button data-rank="goals">Goles</button><button data-rank="rating">Calificación</button></div>
+            <label class="search"><svg><use href="#i-search"></use></svg><input id="rankSearch" type="search" placeholder="Buscar jugador..."></label>
+          </div>
+          <div class="table-scroll"><table><thead><tr><th>#</th><th>Jugador</th><th>Asistencias</th><th>Goles</th><th>Calificación</th><th>Puntos</th></tr></thead><tbody id="rankBody"></tbody></table></div>
+          <button class="view-all" id="rankBottomBtn">Ver todos los jugadores <svg><use href="#i-arrow"></use></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="light-section results-section" id="resultados">
+      <div class="section-shell results-layout">
+        <aside class="section-intro compact"><span class="eyebrow green">RESULTADOS PUBLICADOS</span><h2>Últimos partidos</h2></aside>
+        <div class="result-grid" id="resultGrid"></div>
+      </div>
+    </section>
+
+    <section class="light-section how-section" id="como">
+      <div class="section-shell how-layout">
+        <aside class="section-intro compact"><span class="eyebrow green">CÓMO FUNCIONA</span><h2>Así de simple</h2></aside>
+        <div class="steps">
+          <article><b>1</b><span><svg><use href="#i-calendar"></use></svg></span><div><strong>Elige tu pichanga</strong><small>Revisa cancha, horario,<br>precio y cupos disponibles.</small></div></article>
+          <article><b>2</b><span><svg><use href="#i-user"></use></svg></span><div><strong>Regístrate</strong><small>Individualmente o como<br>capitán de tu equipo.</small></div></article>
+          <article><b>3</b><span><svg><use href="#i-whatsapp"></use></svg></span><div><strong>Confirma por WhatsApp</strong><small>Si pagas adelantado, envías<br>ahí mismo tu comprobante.</small></div></article>
+          <article><b>4</b><span><svg><use href="#i-chart"></use></svg></span><div><strong>Suma estadísticas</strong><small>Tu asistencia, goles y nivel<br>quedan en tu perfil.</small></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="brand"><svg class="brand-shield"><use href="#i-shield"></use></svg><span class="brand-copy"><strong data-business>Pichanga SJL</strong><small>Comunidad de fútbol</small></span></div>
+        <p>Más fútbol. Mejor organizado.<br>Conectamos jugadores y canchas<br>para que solo te preocupes por jugar.</p>
+        <div class="socials"><span>f</span><span>◎</span><span>◉</span><span>▶</span></div>
+      </div>
+      <div><h4>NAVEGACIÓN</h4><a href="#pichangas">Pichangas</a><a href="#ranking">Ranking</a><a href="#resultados">Resultados</a><button id="footerProfileBtn">Mi perfil</button></div>
+      <div><h4>COMUNIDAD</h4><a href="#como">Cómo funciona</a><span>Reglas de la comunidad</span><span>Canchas aliadas</span><span>Blog</span></div>
+      <div><h4>SOPORTE</h4><span>Centro de ayuda</span><span>Contacto</span><span>Reportar un problema</span><span>Sugerencias</span></div>
+      <div class="footer-whatsapp"><h4>CONTACTO</h4><p>¿Dudas o consultas?<br>Escríbenos por WhatsApp</p><a id="footerWhatsapp" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"></use></svg><span>+51 987 654 321</span></a></div>
+    </div>
+    <div class="footer-bottom"><span>Términos y condiciones &nbsp;&nbsp;&nbsp; Política de privacidad</span><span>© 2026 Pichanga SJL. Todos los derechos reservados.</span></div>
+  </footer>
+
+  <!-- Registro / login de jugador -->
+  <div class="modal auth-modal" id="authModal" aria-hidden="true">
+    <div class="backdrop" data-close="authModal"></div>
+    <div class="modal-card auth-card">
+      <button class="close" data-close="authModal" aria-label="Cerrar">×</button>
+      <div class="auth-brand"><svg class="brand-shield"><use href="#i-shield"></use></svg><div><strong>Pichanga SJL</strong><small>Tu perfil de jugador</small></div></div>
+      <div class="auth-tabs"><button class="active" data-auth-tab="login">Iniciar sesión</button><button data-auth-tab="register">Crear perfil</button></div>
+
+      <section class="auth-panel" id="authLoginPanel">
+        <h2>Bienvenido de nuevo</h2><p class="muted">Entra para inscribirte más rápido y revisar tus estadísticas.</p>
+        <form id="phoneLoginForm" novalidate>
+          <label class="full-label">Número de celular<input id="loginPhone" inputmode="numeric" autocomplete="tel" maxlength="9" placeholder="987654321"></label>
+          <label class="full-label">Clave<input id="loginPin" type="password" autocomplete="current-password" minlength="8" maxlength="64" placeholder="Tu clave"></label>
+          <div class="alert hidden" id="loginAlert"></div>
+          <button class="btn primary wide" id="phoneLoginSubmit" type="submit">Iniciar sesión</button><button class="auth-help" id="forgotPinBtn" type="button">Olvidé mi clave</button>
+        </form>
+        <div class="auth-separator"><span>o continúa con</span></div>
+        <button class="google-btn" id="googleLoginBtn"><b>G</b>Continuar con Google</button>
+        <p class="auth-switch">¿Primera vez? <button data-switch-auth="register">Crea tu perfil</button></p>
+      </section>
+
+      <section class="auth-panel hidden" id="authRegisterPanel">
+        <h2>Crea tu perfil</h2><p class="muted">Tus asistencias, goles, nivel y ranking quedarán vinculados a esta cuenta.</p>
+        <button class="google-btn" id="googleRegisterBtn"><b>G</b>Registrarme con Google</button>
+        <div class="auth-separator"><span>o usa tu celular</span></div>
+        <form id="phoneRegisterForm" novalidate>
+          <div class="form-grid">
+            <label>Nombre completo<input id="accountFullName" maxlength="80" autocomplete="name" placeholder="Ej. Juan Pérez"></label>
+            <label>Apodo<input id="accountNickname" maxlength="25" placeholder="Ej. El Rayo"></label>
+            <label>Número de celular<input id="accountPhone" inputmode="numeric" maxlength="9" autocomplete="tel" placeholder="987654321"></label>
+            <label>Posición<select id="accountPosition"><option value="">Selecciona</option><option>Arquero</option><option>Defensa</option><option>Mediocampista</option><option>Delantero</option><option>Polifuncional</option></select></label>
+          </div>
+          <label class="full-label">Crea una clave <span class="label-note">mínimo 8 caracteres</span><input id="accountPin" type="password" minlength="8" maxlength="64" autocomplete="new-password" placeholder="Tu clave"></label>
+          <label class="check"><input id="accountTerms" type="checkbox"><span>Acepto los términos de uso y el tratamiento de mis datos para gestionar mi perfil deportivo.</span></label>
+          <div class="alert hidden" id="registerAlert"></div>
+          <button class="btn primary wide" id="phoneRegisterSubmit" type="submit">Crear mi perfil</button>
+        </form>
+        <p class="auth-switch">¿Ya tienes perfil? <button data-switch-auth="login">Inicia sesión</button></p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Completar perfil tras Google -->
+  <div class="modal" id="completeProfileModal" aria-hidden="true">
+    <div class="backdrop"></div>
+    <div class="modal-card">
+      <span class="eyebrow green">UN ÚLTIMO PASO</span><h2>Completa tu perfil</h2><p class="muted">Google ya verificó tu cuenta. Solo necesitamos estos datos para las pichangas.</p>
+      <form id="completeProfileForm" novalidate>
+        <label class="full-label">Nombre completo<input id="completeFullName" maxlength="80"></label>
+        <div class="form-grid"><label>Apodo<input id="completeNickname" maxlength="25"></label><label>Celular<input id="completePhone" inputmode="numeric" maxlength="9"></label></div>
+        <label class="full-label">Posición<select id="completePosition"><option value="">Selecciona</option><option>Arquero</option><option>Defensa</option><option>Mediocampista</option><option>Delantero</option><option>Polifuncional</option></select></label>
+        <div class="alert hidden" id="completeAlert"></div><button class="btn primary wide">Guardar y continuar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Inscripción -->
+  <div class="modal" id="registrationModal" aria-hidden="true">
+    <div class="backdrop" data-close="registrationModal"></div>
+    <div class="modal-card large">
+      <button class="close" data-close="registrationModal" aria-label="Cerrar">×</button>
+      <span class="eyebrow green">INSCRIPCIÓN</span><h2 id="regHeading">Reserva tu cupo</h2><p class="muted" id="regMatchSummary"></p>
+      <form id="registrationForm" novalidate>
+        <input type="hidden" id="regMatchId"><input type="hidden" id="regType" value="individual">
+        <div class="profile-prefill" id="regProfileInfo"><span class="avatar" id="regProfileAvatar">JR</span><div><small>Inscribiendo como</small><strong id="regProfileName">Jugador</strong></div><button type="button" id="changeAccountBtn">Cambiar cuenta</button></div>
+        <div class="segmented"><button type="button" class="active" data-regtype="individual">Voy solo</button><button type="button" data-regtype="team">Inscribir equipo</button></div>
+        <div class="form-grid reg-account-fields hidden" id="guestRegFields">
+          <label>Nombre completo *<input id="regFullName" maxlength="80" autocomplete="name"></label><label>Apodo *<input id="regNickname" maxlength="25"></label>
+          <label>Celular *<input id="regPhone" inputmode="numeric" maxlength="9"></label><label>Posición *<select id="regPosition"><option value="">Selecciona</option><option>Arquero</option><option>Defensa</option><option>Mediocampista</option><option>Delantero</option><option>Polifuncional</option></select></label>
+        </div>
+        <div id="teamFields" class="team-fields hidden"><div class="form-grid"><label>Nombre del equipo *<input id="regTeamName" maxlength="40" placeholder="Ej. Barrio FC"></label><label>Cupos a reservar *<input id="regPartySize" type="number" min="2" max="20" value="5"></label></div><label class="full-label">Compañeros <em>(opcional, uno por línea)</em><textarea id="regTeammates" maxlength="900" rows="4" placeholder="Puedes poner nombres o códigos de jugadores, uno por línea.&#10;JUG-0002&#10;Luis&#10;Marco"></textarea></label></div>
+        <label class="full-label">Forma de pago<select id="regPayment"><option value="advance">Yape / Plin adelantado</option><option value="court">Pago en cancha</option></select></label>
+        <label class="check"><input id="regTerms" type="checkbox"><span>Confirmo que mis datos son correctos y entiendo que el organizador valida el cupo según disponibilidad.</span></label>
+        <div class="alert hidden" id="regAlert"></div>
+        <div class="modal-actions"><button type="button" class="btn secondary" data-close="registrationModal">Cancelar</button><button class="btn primary" type="submit" id="regSubmit">Registrar inscripción</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="successModal" aria-hidden="true"><div class="backdrop" data-close="successModal"></div><div class="modal-card success"><span class="success-mark">✓</span><h2>Inscripción registrada</h2><p id="successText"></p><div class="success-data" id="successData"></div><a class="btn whatsapp wide" id="whatsappLink" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"></use></svg>Continuar por WhatsApp</a><button class="btn secondary wide" data-close="successModal">Cerrar</button></div></div>
+
+  <!-- Perfil autenticado -->
+  <div class="modal" id="profileModal" aria-hidden="true">
+    <div class="backdrop" data-close="profileModal"></div>
+    <div class="modal-card profile-card"><button class="close" data-close="profileModal">×</button><span class="eyebrow green">MI PERFIL</span><div id="profileView" class="profile-view"></div></div>
+  </div>
+
+
+
+  <div class="modal" id="resetPinModal" aria-hidden="true">
+    <div class="backdrop" data-close="resetPinModal"></div>
+    <div class="modal-card"><button class="close" data-close="resetPinModal">×</button><span class="eyebrow green">RECUPERAR ACCESO</span><h2>Crea una nueva clave</h2><p class="muted">Pídele al organizador un código temporal. El código dura 30 minutos y solo puede usarse una vez.</p><form id="resetPinForm" novalidate><label class="full-label">Celular<input id="resetPhone" inputmode="numeric" maxlength="9"></label><label class="full-label">Código temporal<input id="resetCode" maxlength="24" autocomplete="one-time-code"></label><label class="full-label">Nueva clave<input id="resetNewPin" type="password" minlength="8" maxlength="64" autocomplete="new-password"></label><div class="alert hidden" id="resetAlert"></div><button class="btn primary wide" id="resetPinSubmit">Cambiar clave</button></form></div>
+  </div>
+
+  <div class="modal" id="notificationsModal" aria-hidden="true">
+    <div class="backdrop" data-close="notificationsModal"></div>
+    <div class="modal-card profile-card"><button class="close" data-close="notificationsModal">×</button><span class="eyebrow green">NOTIFICACIONES</span><h2>Actividad de tu cuenta</h2><div id="notificationsList" class="notifications-list"></div></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
