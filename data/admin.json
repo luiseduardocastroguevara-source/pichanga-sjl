@@ -1,7 +1,8 @@
 {
   "username": "edward",
-  "salt": "92e2b29b0c02a6330f67b2739155425241718e6059c1938b",
-  "iterations": 210000,
-  "hash": "40eee7b429540330d3cf085c90247f7d09c076619661d261eb8ba14f456bac97",
-  "demo": true
+  "salt": "b9b6e1fc47ff3919a8d7a24c477eeb75ba7b14c6b67097b3",
+  "iterations": 310000,
+  "hash": "8a6b1ef270b7079ebffecef482365a31ea1f2c3de6d4c4d9727cba0e294f74c4",
+  "demo": false,
+  "changedAt": "2026-08-12T04:33:28.520Z"
 }
